@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a1f1f">
+<title>Nissebus idéer – 45 enkla bus för hela december, med eller utan docka</title>
+<meta name="description" content="Swipa fram kvällens nissebus på några sekunder. 45 enkla busidéer som tar under 5 minuter, filter för om ni har nissedocka eller inte, och påminnelse kl 19 i kalendern varje kväll fram till julafton.">
+<meta property="og:title" content="Nissebus-hjälparen för trötta föräldrar">
+<meta property="og:description" content="Swipa fram kvällens nissebus. 45 enkla idéer, med eller utan nissedocka, med påminnelse varje kväll.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
+<style>
+  :root { --red:#7a1f1f; --cream:#fbf3e4; --green:#2f5d3a; --ink:#2b1a12; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; background: var(--red); color: var(--ink);
+         min-height: 100dvh; display:flex; flex-direction:column; align-items:center; }
+  header { width:100%; max-width:480px; padding:16px; display:flex; justify-content:space-between; align-items:center; color:var(--cream); }
+  h1 { font-size:1.3rem; margin:0; }
+  nav { display:flex; gap:6px; }
+  nav button { background:none; border:1px solid var(--cream); color:var(--cream); border-radius:999px; padding:6px 12px; font-size:.9rem; }
+  nav button[aria-pressed="true"] { background:var(--cream); color:var(--red); }
+  main { width:100%; max-width:480px; padding:0 16px 24px; flex:1; display:flex; flex-direction:column; }
+  .deck { position:relative; flex:1; min-height:380px; }
+  .card { position:absolute; inset:0; background:var(--cream); border-radius:20px; padding:28px 24px;
+          box-shadow:0 10px 30px rgba(0,0,0,.3); display:flex; flex-direction:column; justify-content:center;
+          touch-action:none; user-select:none; cursor:grab; }
+  .card h2 { font-size:1.6rem; margin:0 0 12px; }
+  .card p { font-size:1.1rem; line-height:1.5; margin:0; }
+  .meta { margin-top:20px; font-size:.9rem; opacity:.7; }
+  .stamp { position:absolute; top:24px; font-weight:800; font-size:1.4rem; padding:4px 10px; border:3px solid; border-radius:8px; opacity:0; }
+  .stamp.yes { left:20px; color:var(--green); transform:rotate(-12deg); }
+  .stamp.no { right:20px; color:var(--red); transform:rotate(12deg); }
+  .empty { color:var(--cream); text-align:center; margin:auto; font-size:1.1rem; }
+  .actions { display:flex; justify-content:center; gap:32px; padding:20px 0 0; }
+  .actions button { width:68px; height:68px; border-radius:50%; border:none; font-size:1.8rem; background:var(--cream); box-shadow:0 4px 12px rgba(0,0,0,.3); }
+  .panel { background:var(--cream); border-radius:20px; padding:20px; }
+  .panel h2 { margin-top:0; font-size:1.2rem; }
+  .panel label { display:flex; gap:10px; align-items:center; margin:12px 0; font-size:1.05rem; }
+  .panel input[type=checkbox] { width:22px; height:22px; }
+  .panel ol { padding-left:20px; } .panel li { margin:8px 0; }
+  .panel li button { margin-left:8px; border:none; background:none; color:var(--red); font-size:1rem; }
+  .big { width:100%; padding:14px; font-size:1.05rem; border:none; border-radius:12px; background:var(--green); color:#fff; margin-top:8px; }
+  .link { background:none; border:none; color:var(--red); text-decoration:underline; padding:0; font-size:.95rem; }
+  small { display:block; opacity:.7; margin-top:6px; }
+  .about { width:100%; max-width:480px; padding:8px 16px 40px; color:var(--cream); line-height:1.55; }
+  .about h2 { font-size:1.15rem; margin:24px 0 8px; }
+  .about li { margin:6px 0; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎅 Nissebus</h1>
+  <nav>
+    <button data-view="tonight" aria-pressed="true">Ikväll</button>
+    <button data-view="swipe" aria-pressed="false">Swipa</button>
+    <button data-view="saved" aria-pressed="false">Plan (<span id="count">0</span>)</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tonight">
+    <div class="panel">
+      <small id="tonightSrc"></small>
+      <h2 id="tonightT" style="font-size:1.6rem;margin:8px 0 12px"></h2>
+      <p id="tonightD" style="font-size:1.1rem;line-height:1.5;margin:0"></p>
+      <div class="meta" id="tonightM"></div>
+      <button class="big" id="done">✓ Gjort!</button>
+      <button class="big" id="reroll" style="background:var(--red)">🎲 Ge mig ett annat</button>
+    </div>
+  </section>
+
+  <section id="swipe" hidden>
+    <div class="deck" id="deck"></div>
+    <div class="actions">
+      <button id="no" aria-label="Nej tack">✕</button>
+      <button id="yes" aria-label="Den kör vi">♥</button>
+    </div>
+  </section>
+
+  <section id="saved" hidden>
+    <div class="panel">
+      <h2>Inställningar</h2>
+      <label><input type="checkbox" id="hasDoll"> Vi har en nissedocka</label>
+
+      <h2>Påminnelse varje kväll</h2>
+      <label>Klockan <input type="time" id="time" value="19:00"></label>
+      <button class="big" id="ics">📅 Lägg in i kalendern</button>
+      <small>Ett bus per kväll fram till julafton, med larm. Planen först, sen slumpade. Funkar även när appen är stängd.</small>
+
+      <h2>Planen</h2>
+      <ol id="list" style="list-style:none;padding:0"></ol>
+      <p id="noneSaved">Tom än – swipa höger på det du gillar så hamnar det här, en kväll per bus.</p>
+      <button class="link" id="reset">Börja om (visa alla bus igen)</button>
+    </div>
+  </section>
+</main>
+
+<article class="about">
+  <h2>Nissebus för trötta föräldrar</h2>
+  <p>Klockan är 22, barnen sover och nissen har inte hittat på något. Här får du kvällens nissebus på några sekunder: tryck <b>Ikväll</b> för ett färdigt förslag, eller <b>swipa</b> fram de bus ni gillar så blir det en plan för hela december. Alla idéer tar under fem minuter och görs med saker ni redan har hemma.</p>
+  <h2>Nissebus utan docka</h2>
+  <p>Har ni ingen nissedocka? Bocka ur "Vi har en nissedocka" under <b>Plan</b>, så visas bara bus där nissen syns genom sina spår: fotspår i mjöl, ett pyttelitet brev, uppochnedvända stolar eller grön mjölk.</p>
+  <h2>Påminnelse varje kväll</h2>
+  <p>Lägg in planen i mobilens kalender med ett klick. Du får ett larm klockan 19 (eller när du vill) med kvällens bus, varje dag fram till julafton.</p>
+  <h2>Alla busidéer</h2>
+  <ul id="all"></ul>
+</article>
+
+<script>
+// docka: true = kräver nissedocka. min = ungefärlig tid för föräldern.
+const BUS = [
+  { t: "Nissen fiskar", d: "Dockan sitter vid diskhon med ett snöre som 'fiskespö' och några godisfiskar i vattnet.", docka: true, min: 3 },
+  { t: "Fast i toapappret", d: "Linda in dockan i toapapper och låt rullen ligga utrullad över golvet.", docka: true, min: 2 },
+  { t: "Marshmallowbad", d: "Dockan sitter i en skål full med marshmallows som i ett bubbelbad.", docka: true, min: 2 },
+  { t: "Kuddkojan", d: "Bygg en minikoja av soffkuddar och en filt. Dockan sover därinne.", docka: true, min: 5 },
+  { t: "Zipline", d: "Spänn ett snöre mellan två stolar och häng dockan i en klädnypa mitt på.", docka: true, min: 5 },
+  { t: "Sagostund", d: "Dockan sitter med en bok uppslagen framför gosedjuren som lyssnar i en ring.", docka: true, min: 3 },
+  { t: "Snöängel", d: "Strö mjöl på bänken, lägg dockan i och lyft – kvar blir en snöängel. Dockan sitter bredvid.", docka: true, min: 3 },
+  { t: "Kylskåpsnissen", d: "Dockan sitter inne i kylen och kramar en morot. 'Det var så varmt i natt!'", docka: true, min: 1 },
+  { t: "Kortspel", d: "Dockan spelar kort med Lego-gubbar. Några kort ligger huller om buller.", docka: true, min: 3 },
+  { t: "Selfie", d: "Ta en bild med mobilen på dockan som gör grimaser. Barnen hittar den i kamerarullen.", docka: true, min: 2 },
+  { t: "Sockerigloo", d: "Dockan sitter i en igloo byggd av sockerbitar.", docka: true, min: 5 },
+  { t: "Bilfärd", d: "Dockan kör en leksaksbil full av gosedjur över köksbordet.", docka: true, min: 2 },
+  { t: "Lampnissen", d: "Häng dockan i taklampan med ett snöre som om den klättrat upp.", docka: true, min: 2 },
+  { t: "Strumpsovsäck", d: "Dockan sover i en strumpa med en näsduk som täcke.", docka: true, min: 1 },
+  { t: "Tandkrämsmålaren", d: "Dockan sitter vid handfatet med en tandborste och en ritad tandkrämsgubbe på spegeln.", docka: true, min: 3 },
+  { t: "Nissen bakar", d: "Dockan står vid en skål med mjöl, ett ägg och en sked. Lite mjöl på golvet.", docka: true, min: 3 },
+
+  { t: "Fotspår i mjöl", d: "Strö lite mjöl på bänken och gör pyttesmå fotspår med fingertopparna.", docka: false, min: 2 },
+  { t: "Stolarna upp och ner", d: "Vänd alla köksstolar upp och ner. Nisselogik.", docka: false, min: 1 },
+  { t: "Skobyte", d: "Byt plats på allas skor och tofflor i hallen.", docka: false, min: 2 },
+  { t: "Grön mjölk", d: "Droppa grön karamellfärg i mjölkpaketet. 'Nissemjölk!'", docka: false, min: 1 },
+  { t: "Ögon i kylen", d: "Sätt rörliga ögon på allt i kylskåpet.", docka: false, min: 3 },
+  { t: "Nissebrev", d: "Skriv ett pyttelitet brev med liten handstil: 'Jag har sett att ni varit snälla. /Nissen'", docka: false, min: 3 },
+  { t: "Gosedjursfest", d: "Ställ gosedjuren i en ring runt en tallrik russin. Någon har en pappershatt.", docka: false, min: 3 },
+  { t: "Nissebett", d: "Ta pyttesmå tuggor ur en kaka och lämna smulspår mot ett fönster.", docka: false, min: 1 },
+  { t: "Toapappersgran", d: "Linda toapapper runt julgranen (eller en stol) som girlang.", docka: false, min: 2 },
+  { t: "Tvålhälsning", d: "Skriv 'Hej från nissen!' på badrumsspegeln med en tvålbit.", docka: false, min: 1 },
+  { t: "Leksaksparad", d: "Ställ leksaker på rad genom huset som visar vägen till frukostbordet.", docka: false, min: 5 },
+  { t: "Risgrynsspåret", d: "Ett spår av risgryn leder till en liten överraskning eller en klementin.", docka: false, min: 2 },
+  { t: "Isbitsleksak", d: "Frys in en liten leksak i en isbit och lägg i barnens saftglas.", docka: false, min: 2 },
+  { t: "Nissedörren", d: "Tejpa upp en liten pappersdörr vid golvlisten. 'Här bor nissen.'", docka: false, min: 5 },
+  { t: "Ballongbadkar", d: "Fyll badkaret med ballonger.", docka: false, min: 5 },
+  { t: "Godis i granen", d: "Häng några små godisbitar bland julgranspyntet.", docka: false, min: 3 },
+  { t: "Marshmallowgubbar", d: "Bygg små snögubbar av marshmallows och tandpetare vid varje tallrik.", docka: false, min: 5 },
+  { t: "Laserlabyrint", d: "Tejpa maskeringstejp i kryss över hallen som en laserlabyrint.", docka: false, min: 5 },
+  { t: "Klementinnissar", d: "Rita nisseansikten på en klementin per person och ställ på tallrikarna.", docka: false, min: 3 },
+  { t: "Tavlorna upp och ner", d: "Vänd några tavlor eller foton upp och ner.", docka: false, min: 2 },
+  { t: "Fjärrkontrollen i frysen", d: "Lägg fjärrkontrollen i frysen med en lapp: 'Kyld TV-tid. /Nissen'", docka: false, min: 1 },
+  { t: "Frukostgäster", d: "Gosedjuren sitter vid frukostbordet med servetter och skedar.", docka: false, min: 3 },
+  { t: "Bananissen", d: "Rita ett nisseansikte på en banan med tusch.", docka: false, min: 1 },
+  { t: "Fryst frukost", d: "Häll flingor och mjölk i en skål med sked i, frys, och vänd upp och ner på morgonen. (Gör på eftermiddagen!)", docka: false, min: 3 },
+  { t: "Bokdomino", d: "Ställ böcker som dominobrickor genom vardagsrummet.", docka: false, min: 5 },
+  { t: "Morotsljusstaken", d: "Byt ut ljusen i adventsljusstaken mot morötter. Nissen tyckte de såg godare ut.", docka: false, min: 2 },
+  { t: "Strumpjakten", d: "Göm barnens strumpor och lämna en lapp med en ledtråd till var de är.", docka: false, min: 3 },
+  { t: "Nisseskattjakt", d: "Tre lappar med ledtrådar som leder från lapp till lapp till en liten klementin eller pepparkaka.", docka: false, min: 5 },
+  { t: "Nissepost i skon", d: "Lägg en liten lapp eller ett pepparkakshjärta i varje sko.", docka: false, min: 1 },
+];
+
+const store = {
+  get: (k, d) => JSON.parse(localStorage.getItem("nissebus." + k) ?? JSON.stringify(d)),
+  set: (k, v) => localStorage.setItem("nissebus." + k, JSON.stringify(v)),
+};
+let saved = store.get("saved", []);   // titlar
+let seen = store.get("seen", []);     // titlar (swipade åt något håll)
+const hasDoll = document.getElementById("hasDoll");
+hasDoll.checked = store.get("hasDoll", true);
+document.getElementById("time").value = store.get("time", "19:00");
+
+const pool = () => BUS.filter(b => hasDoll.checked || !b.docka);
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+let queue = [];
+
+function rebuildQueue() {
+  queue = shuffle(pool().filter(b => !seen.includes(b.t)));
+  renderCard();
+}
+
+function renderCard() {
+  const deck = document.getElementById("deck");
+  const b = queue[0];
+  deck.innerHTML = b ? `
+    <div class="card" id="card">
+      <span class="stamp yes">KÖR!</span><span class="stamp no">NÄ</span>
+      <h2></h2><p></p><div class="meta"></div>
+    </div>` : `<p class="empty">Slut på bus! 🎉<br>Kolla dina sparade eller börja om.</p>`;
+  if (!b) return;
+  const card = deck.firstElementChild;
+  card.querySelector("h2").textContent = b.t;
+  card.querySelector("p").textContent = b.d;
+  card.querySelector(".meta").textContent = `⏱ ca ${b.min} min${b.docka ? " · 🧸 kräver docka" : ""}`;
+  dragify(card);
+}
+
+function decide(like) {
+  const b = queue.shift();
+  if (!b) return;
+  seen.push(b.t); store.set("seen", seen);
+  if (like) { saved.push(b.t); store.set("saved", saved); }
+  renderSaved(); renderCard(); renderTonight();
+}
+
+function fling(like) {
+  const card = document.getElementById("card");
+  if (!card) return;
+  card.style.transition = "transform .25s ease-out";
+  card.style.transform = `translateX(${like ? 600 : -600}px) rotate(${like ? 30 : -30}deg)`;
+  setTimeout(() => decide(like), 200);
+}
+
+function dragify(card) {
+  let x0 = null, dx = 0;
+  const [yes, no] = [card.querySelector(".yes"), card.querySelector(".no")];
+  card.addEventListener("pointerdown", e => { x0 = e.clientX; card.setPointerCapture(e.pointerId); card.style.transition = "none"; });
+  card.addEventListener("pointermove", e => {
+    if (x0 === null) return;
+    dx = e.clientX - x0;
+    card.style.transform = `translateX(${dx}px) rotate(${dx / 15}deg)`;
+    yes.style.opacity = Math.max(0, dx / 100); no.style.opacity = Math.max(0, -dx / 100);
+  });
+  const end = () => {
+    if (x0 === null) return;
+    x0 = null;
+    if (Math.abs(dx) > 100) return fling(dx > 0);
+    card.style.transition = "transform .2s"; card.style.transform = ""; yes.style.opacity = no.style.opacity = 0; dx = 0;
+  };
+  card.addEventListener("pointerup", end);
+  card.addEventListener("pointercancel", end);
+}
+
+function renderSaved() {
+  document.getElementById("count").textContent = saved.length;
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  saved.forEach((t, i) => {
+    const li = document.createElement("li");
+    li.textContent = `${dayLabel(i)}: ${t}`;
+    const rm = document.createElement("button");
+    rm.textContent = "✕"; rm.ariaLabel = "Ta bort " + t;
+    rm.onclick = () => { saved = saved.filter(s => s !== t); store.set("saved", saved); renderSaved(); renderTonight(); };
+    li.append(rm); list.append(li);
+  });
+  document.getElementById("noneSaved").hidden = saved.length > 0;
+}
+
+const dayLabel = i => {
+  if (i === 0) return "Ikväll";
+  if (i === 1) return "Imorgon";
+  const d = new Date(); d.setDate(d.getDate() + i);
+  return d.toLocaleDateString("sv-SE", { day: "numeric", month: "short" });
+};
+
+// --- Ikväll: planens första bus, annars ett slumpat ---
+let randomPick = null;
+function renderTonight() {
+  const planned = saved.map(t => BUS.find(b => b.t === t)).find(b => b && (hasDoll.checked || !b.docka));
+  if (!planned && (!randomPick || !pool().includes(randomPick))) randomPick = shuffle(pool())[0];
+  const b = planned || randomPick;
+  document.getElementById("tonightSrc").textContent = planned ? "Från din plan" : "Slumpat – swipa för att planera egna";
+  document.getElementById("tonightT").textContent = b.t;
+  document.getElementById("tonightD").textContent = b.d;
+  document.getElementById("tonightM").textContent = `⏱ ca ${b.min} min${b.docka ? " · 🧸 kräver docka" : ""}`;
+  return { b, planned: !!planned };
+}
+document.getElementById("done").onclick = () => {
+  const { b, planned } = renderTonight();
+  if (planned) saved = saved.filter(t => t !== b.t);
+  if (!seen.includes(b.t)) seen.push(b.t);
+  store.set("saved", saved); store.set("seen", seen);
+  randomPick = null; queue = queue.filter(q => q !== b);
+  renderSaved(); renderCard(); renderTonight();
+};
+document.getElementById("reroll").onclick = () => {
+  const { b, planned } = renderTonight();
+  if (planned) saved = [...saved.filter(t => t !== b.t), b.t]; // flytta sist i planen
+  else randomPick = shuffle(pool().filter(x => x !== b))[0];
+  store.set("saved", saved); renderSaved(); renderTonight();
+};
+
+// --- Kalenderfil (.ics): ett bus per kväll t.o.m. julafton, med larm ---
+// ponytail: .ics istället för web push – kräver ingen server och funkar på iOS utan installation.
+function buildIcs(now, time, picks) {
+  const year = now.getMonth() === 11 && now.getDate() > 24 ? now.getFullYear() + 1 : now.getFullYear();
+  const startDay = now.getFullYear() === year && now.getMonth() === 11 ? now.getDate() : 1;
+  const [hh, mm] = time.split(":");
+  const pad = n => String(n).padStart(2, "0");
+  const esc = s => s.replace(/\\/g, "\\\\").replace(/[,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+  const fold = line => { // RFC 5545: max 75 oktetter per rad
+    const out = []; let cur = "";
+    for (const ch of line) {
+      if (new TextEncoder().encode(cur + ch).length > (out.length ? 74 : 75)) { out.push(cur); cur = ""; }
+      cur += ch;
+    }
+    return [...out, cur].join("\r\n ");
+  };
+  const stamp = now.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//nissebus//SV", "CALSCALE:GREGORIAN"];
+  for (let day = startDay, i = 0; day <= 24; day++, i++) {
+    const b = picks[i % picks.length];
+    const dt = `${year}12${pad(day)}T${hh}${mm}00`;
+    lines.push("BEGIN:VEVENT", `UID:nissebus-${year}-${day}@nissebus`, `DTSTAMP:${stamp}`,
+      `DTSTART:${dt}`, "DURATION:PT15M", `SUMMARY:${esc("🎅 Nissebus: " + b.t)}`, `DESCRIPTION:${esc(b.d)}`,
+      "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:PT0M", `DESCRIPTION:${esc("Nissebus: " + b.t)}`, "END:VALARM",
+      "END:VEVENT");
+  }
+  lines.push("END:VCALENDAR");
+  return lines.map(fold).join("\r\n") + "\r\n";
+}
+
+document.getElementById("ics").onclick = () => {
+  const time = document.getElementById("time").value || "19:00";
+  store.set("time", time);
+  const mine = saved.map(t => BUS.find(b => b.t === t)).filter(b => b && (hasDoll.checked || !b.docka));
+  const rest = shuffle(pool().filter(b => !mine.includes(b)));
+  const blob = new Blob([buildIcs(new Date(), time, [...mine, ...rest])], { type: "text/calendar" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "nissebus.ics" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+
+hasDoll.onchange = () => { store.set("hasDoll", hasDoll.checked); rebuildQueue(); renderTonight(); };
+document.getElementById("reset").onclick = () => { seen = []; store.set("seen", seen); rebuildQueue(); showView("swipe"); };
+document.getElementById("yes").onclick = () => fling(true);
+document.getElementById("no").onclick = () => fling(false);
+document.addEventListener("keydown", e => {
+  if (document.getElementById("swipe").hidden) return;
+  if (e.key === "ArrowRight") fling(true);
+  if (e.key === "ArrowLeft") fling(false);
+});
+
+function showView(v) {
+  for (const s of ["tonight", "swipe", "saved"]) document.getElementById(s).hidden = s !== v;
+  document.querySelectorAll("nav button").forEach(b => b.ariaPressed = String(b.dataset.view === v));
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => showView(b.dataset.view));
+
+// ponytail: idélistan renderas med JS (Google kör JS); statiska sidor per bus när sajten går in i nätverket.
+document.getElementById("all").append(...BUS.map(b => Object.assign(document.createElement("li"), {
+  textContent: `${b.t}${b.docka ? " (docka)" : ""} – ${b.d}`,
+})));
+
+renderSaved();
+rebuildQueue();
+renderTonight();
+</script>
+</body>
+</html>
