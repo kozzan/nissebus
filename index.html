@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18213d">
-<title>Nissebus idéer – 45 enkla bus för hela december, med eller utan docka</title>
-<meta name="description" content="Swipa fram kvällens nissebus på några sekunder. 45 enkla busidéer som tar under 5 minuter, filter för om ni har nissedocka eller inte, och påminnelse kl 19 i kalendern varje kväll fram till julafton.">
+<title>Nissebus idéer – 93 enkla bus för hela december, med eller utan docka</title>
+<meta name="description" content="Swipa fram kvällens nissebus på några sekunder. 93 enkla busidéer som tar under 5 minuter, filter för om ni har nissedocka eller inte, och påminnelse kl 19 i kalendern varje kväll fram till julafton.">
 <meta property="og:title" content="Nissebus-hjälparen för trötta föräldrar">
-<meta property="og:description" content="Swipa fram kvällens nissebus. 45 enkla idéer, med eller utan nissedocka, med påminnelse varje kväll.">
+<meta property="og:description" content="Swipa fram kvällens nissebus. 93 enkla idéer, med eller utan nissedocka, med påminnelse varje kväll.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sv_SE">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M20 80 L52 10 Q60 4 66 14 L82 80 Z' fill='%23c4372d'/><rect x='12' y='76' width='78' height='16' rx='8' fill='%23eef1f7'/></svg>">
@@ -232,6 +232,57 @@ const BUS = [
   { t: "Strumpjakten", d: "Göm barnens strumpor och lämna en lapp med en ledtråd till var de är.", docka: false, min: 3 },
   { t: "Nisseskattjakt", d: "Tre lappar med ledtrådar som leder från lapp till lapp till en liten klementin eller pepparkaka.", docka: false, min: 5 },
   { t: "Nissepost i skon", d: "Lägg en liten lapp eller ett pepparkakshjärta i varje sko.", docka: false, min: 1 },
+
+  // --- Inspirerade av klikk.no, purewow.com och romper.com (omskrivna) ---
+  { t: "Fallskärmshoppet", d: "Knyt fyra snören från ett kaffefilter till dockan och låt den 'landa' nedanför bokhyllan.", docka: true, min: 3 },
+  { t: "Ballongfärden", d: "Dockan sitter i en pappmugg som hänger under en ballong, fäst i taklampan.", docka: true, min: 5 },
+  { t: "Spionnissen", d: "Dockan gömmer sig i en krukväxt och spanar genom en hoprullad pappersbit.", docka: true, min: 2 },
+  { t: "Lägerelden", d: "Dockan grillar en marshmallow på en tandpetare framför ett batteriljus. (Aldrig riktigt ljus!)", docka: true, min: 2 },
+  { t: "Nissemackan", d: "Dockan ligger mellan två brödskivor med armar och ben utanför.", docka: true, min: 1 },
+  { t: "Toarutschkanan", d: "Rulla ut toapapper nerför trappan eller hallen. Dockan sitter längst ner som efter en åktur.", docka: true, min: 2 },
+  { t: "Näsdukssängen", d: "Dockan sover i en näsdukslåda med en hopvikt näsduk som kudde.", docka: true, min: 1 },
+  { t: "Sjuk nisse", d: "Dockan ligger nerbäddad med en termometer och en hög näsdukar. Lite förkyld efter natten ute.", docka: true, min: 2 },
+  { t: "Hängmattan", d: "Knyt en näsduk mellan två grenar i granen. Dockan vilar i hängmattan.", docka: true, min: 3 },
+  { t: "Skotåget", d: "Ställ skorna på rad som ett tåg med gosedjur i varje sko. Dockan är konduktör.", docka: true, min: 3 },
+  { t: "Mustaschfotot", d: "Rita mustascher på glaset i en familjebild med whiteboardpenna. Dockan håller pennan.", docka: true, min: 2 },
+  { t: "Snöflingefabriken", d: "Dockan sitter bland pappersklipp med en sax och några färdiga snöflingor.", docka: true, min: 5 },
+  { t: "Tvättkorgen", d: "Dockan sticker upp ur tvättkorgen med en strumpa på huvudet.", docka: true, min: 1 },
+  { t: "Diskmaskinen", d: "Dockan kikar ut ur en halvöppen diskmaskin.", docka: true, min: 1 },
+  { t: "Byrålådan", d: "Dockan tittar fram ur en halvöppen byrålåda.", docka: true, min: 1 },
+  { t: "Julkrubban", d: "Dockan har smugit in i julkrubban bland herdarna och fåren.", docka: true, min: 1 },
+  { t: "Paketkaoset", d: "Dockan är intrasslad i presentband och tejp bredvid ett halvt inslaget paket.", docka: true, min: 3 },
+  { t: "Klossstugan", d: "Dockan har byggt en liten stuga av klossar eller Lego och sitter i dörren.", docka: true, min: 5 },
+  { t: "Biltvätten", d: "Dockan tvättar leksaksbilar i en skål med lite vatten och en svamp.", docka: true, min: 3 },
+  { t: "Bokstavsbrevet", d: "Dockan har lagt ett meddelande med magnetbokstäver eller Alfapet-brickor: HEJ!", docka: true, min: 3 },
+  { t: "Sandstranden", d: "Dockan solar på en strand av farinsocker på en tallrik, med ett pappersparasoll.", docka: true, min: 3 },
+  { t: "Säckhoppningen", d: "Dockan och gosedjuren står i varsin papperspåse, redo för säckhoppning.", docka: true, min: 3 },
+  { t: "TV-kväll", d: "Dockan sitter i soffan med fjärrkontrollen och en liten skål popcorn.", docka: true, min: 2 },
+  { t: "Nissegympa", d: "Dockan gör yoga på en hopvikt handduk medan gosedjuren tittar på.", docka: true, min: 1 },
+  { t: "Pusselnatten", d: "Dockan har lagt halva ett pussel och somnat bredvid.", docka: true, min: 2 },
+
+  { t: "Blå frukost", d: "Några droppar blå karamellfärg i mjölken eller grötvattnet.", docka: false, min: 1 },
+  { t: "Julklappsböcker", d: "Slå in skolboken eller förskolegosedjuret i julpapper.", docka: false, min: 5 },
+  { t: "Färgat nattljus", d: "Byt nattlampans lampa mot en färgad (om ni har en).", docka: false, min: 2 },
+  { t: "Frusna tandborstar", d: "Lägg tandborstarna i frysen. Ha reserver i lådan till morgonen.", docka: false, min: 1 },
+  { t: "Lösensumman", d: "Nissebrev: 'Jag har tagit iPad-laddaren. Ställ fram risgrynsgröt ikväll så får ni tillbaka den.'", docka: false, min: 3 },
+  { t: "Konfettiboken", d: "Strö konfetti mellan sidorna i godnattboken.", docka: false, min: 1 },
+  { t: "Mössor i kylen", d: "Göm mössor och vantar på konstiga ställen: i kylen, under soffan, i duschen.", docka: false, min: 2 },
+  { t: "Nissen har bakat", d: "Ställ fram mjöl, kavel och pepparkaksformar på bänken och lägg några färdiga pepparkakor på en plåt.", docka: false, min: 3 },
+  { t: "Girlangcykeln", d: "Pynta cykeln eller barnvagnen med glittergirlang.", docka: false, min: 3 },
+  { t: "Legoflingor", d: "Lägg en påse Legobitar överst i flingpaketet.", docka: false, min: 1 },
+  { t: "Ihopknutna skor", d: "Knyt ihop alla skor i hallen med ett långt rött band och en rosett.", docka: false, min: 3 },
+  { t: "God jul i ris", d: "Skriv GOD JUL med risgryn på köksbordet.", docka: false, min: 3 },
+  { t: "Morot i ärmen", d: "Stoppa en morot i varje jackärm.", docka: false, min: 1 },
+  { t: "Utklädda gosedjur", d: "Klä gosedjuren i barnens kläder och sätt dem i soffan.", docka: false, min: 3 },
+  { t: "Strumpgirlangen", d: "Knyt ihop strumpor till en lång girlang och häng den över rummet.", docka: false, min: 3 },
+  { t: "Kinderägg i äggkartongen", d: "Byt ut några ägg i kartongen mot chokladägg.", docka: false, min: 1 },
+  { t: "Stjärnmackan", d: "Tryck ut stjärnor ur frukostbrödet med en pepparkaksform.", docka: false, min: 2 },
+  { t: "Gosedjur i lampan", d: "Häng några gosedjur i taklamporna runt om i huset.", docka: false, min: 2 },
+  { t: "Nissebajs", d: "Lägg några popcorn eller russin på en liten tallrik vid toaletten. Nissen har varit på besök.", docka: false, min: 1 },
+  { t: "Toarullskonst", d: "Rita små gubbar och hjärtan på de första arken på toarullen.", docka: false, min: 2 },
+  { t: "Kuljakten", d: "Göm fem julgranskulor i huset och lämna en lapp: 'Hittar ni alla fem?'", docka: false, min: 3 },
+  { t: "Bilbanan", d: "Tejpa en väg med maskeringstejp på golvet och ställ leksaksbilar vid start.", docka: false, min: 5 },
+  { t: "Godisrazzian", d: "Lägg tomma godispapper på bänken. Nissen har länsat godisskåpet.", docka: false, min: 1 },
 ];
 
 const store = {
