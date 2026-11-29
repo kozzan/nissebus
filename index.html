@@ -3,106 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#7a1f1f">
+<meta name="theme-color" content="#18213d">
 <title>Nissebus idéer – 45 enkla bus för hela december, med eller utan docka</title>
 <meta name="description" content="Swipa fram kvällens nissebus på några sekunder. 45 enkla busidéer som tar under 5 minuter, filter för om ni har nissedocka eller inte, och påminnelse kl 19 i kalendern varje kväll fram till julafton.">
 <meta property="og:title" content="Nissebus-hjälparen för trötta föräldrar">
 <meta property="og:description" content="Swipa fram kvällens nissebus. 45 enkla idéer, med eller utan nissedocka, med påminnelse varje kväll.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sv_SE">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M20 80 L52 10 Q60 4 66 14 L82 80 Z' fill='%23c4372d'/><rect x='12' y='76' width='78' height='16' rx='8' fill='%23eef1f7'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat+Brush&display=swap" rel="stylesheet">
 <style>
-  :root { --red:#7a1f1f; --cream:#fbf3e4; --green:#2f5d3a; --ink:#2b1a12; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, sans-serif; background: var(--red); color: var(--ink);
-         min-height: 100dvh; display:flex; flex-direction:column; align-items:center; }
-  header { width:100%; max-width:480px; padding:16px; display:flex; justify-content:space-between; align-items:center; color:var(--cream); }
-  h1 { font-size:1.3rem; margin:0; }
-  nav { display:flex; gap:6px; }
-  nav button { background:none; border:1px solid var(--cream); color:var(--cream); border-radius:999px; padding:6px 12px; font-size:.9rem; }
-  nav button[aria-pressed="true"] { background:var(--cream); color:var(--red); }
-  main { width:100%; max-width:480px; padding:0 16px 24px; flex:1; display:flex; flex-direction:column; }
-  .deck { position:relative; flex:1; min-height:380px; }
-  .card { position:absolute; inset:0; background:var(--cream); border-radius:20px; padding:28px 24px;
-          box-shadow:0 10px 30px rgba(0,0,0,.3); display:flex; flex-direction:column; justify-content:center;
-          touch-action:none; user-select:none; cursor:grab; }
-  .card h2 { font-size:1.6rem; margin:0 0 12px; }
-  .card p { font-size:1.1rem; line-height:1.5; margin:0; }
-  .meta { margin-top:20px; font-size:.9rem; opacity:.7; }
-  .stamp { position:absolute; top:24px; font-weight:800; font-size:1.4rem; padding:4px 10px; border:3px solid; border-radius:8px; opacity:0; }
-  .stamp.yes { left:20px; color:var(--green); transform:rotate(-12deg); }
-  .stamp.no { right:20px; color:var(--red); transform:rotate(12deg); }
-  .empty { color:var(--cream); text-align:center; margin:auto; font-size:1.1rem; }
-  .actions { display:flex; justify-content:center; gap:32px; padding:20px 0 0; }
-  .actions button { width:68px; height:68px; border-radius:50%; border:none; font-size:1.8rem; background:var(--cream); box-shadow:0 4px 12px rgba(0,0,0,.3); }
-  .panel { background:var(--cream); border-radius:20px; padding:20px; }
-  .panel h2 { margin-top:0; font-size:1.2rem; }
-  .panel label { display:flex; gap:10px; align-items:center; margin:12px 0; font-size:1.05rem; }
-  .panel input[type=checkbox] { width:22px; height:22px; }
-  .panel ol { padding-left:20px; } .panel li { margin:8px 0; }
-  .panel li button { margin-left:8px; border:none; background:none; color:var(--red); font-size:1rem; }
-  .big { width:100%; padding:14px; font-size:1.05rem; border:none; border-radius:12px; background:var(--green); color:#fff; margin-top:8px; }
-  .link { background:none; border:none; color:var(--red); text-decoration:underline; padding:0; font-size:.95rem; }
-  small { display:block; opacity:.7; margin-top:6px; }
-  .about { width:100%; max-width:480px; padding:8px 16px 40px; color:var(--cream); line-height:1.55; }
-  .about h2 { font-size:1.15rem; margin:24px 0 8px; }
-  .about li { margin:6px 0; }
+  :root {
+    --night:#18213d; --deep:#0f1630; --paper:#d8b98c; --paper-dark:#c9a774;
+    --ink:#3b2616; --red:#c4372d; --fir:#2f5c48; --snow:#eef1f7;
+    --hand:"Caveat Brush", "Comic Sans MS", cursive;
+    --body:"Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html { background:var(--deep); }
+  body {
+    margin:0; min-height:100dvh; color:var(--snow); font:1.0625rem/1.5 var(--body);
+    /* en enda varm ljuskälla, som en lampa i köksfönstret */
+    background: radial-gradient(120% 60% at 50% 0%, #2a3560 0%, var(--night) 45%, var(--deep) 100%) fixed;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  button, input { font:inherit; color:inherit; }
+  :focus-visible { outline:3px solid var(--snow); outline-offset:3px; }
+
+  header { max-width:440px; margin:0 auto; padding:20px 20px 4px; display:flex; align-items:baseline; justify-content:space-between; }
+  h1 { font:2rem/1 var(--hand); margin:0; letter-spacing:.01em; }
+  #today { opacity:.65; font-size:.95rem; }
+
+  main { max-width:440px; margin:0 auto; padding:12px 20px 0; }
+
+  /* --- Nisselappen: det enda djärva greppet --- */
+  .note {
+    position:relative; background:var(--paper); color:var(--ink);
+    padding:30px 26px 26px; border-radius:3px 6px 4px 5px;
+    box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 18px 40px rgba(4,8,24,.55);
+    background-image:
+      radial-gradient(rgba(59,38,22,.07) 1px, transparent 1.5px),
+      radial-gradient(rgba(255,255,255,.08) 1px, transparent 1.5px);
+    background-size: 7px 7px, 11px 11px; background-position: 0 0, 3px 5px;
+  }
+  .note h2 { font:2.5rem/1.05 var(--hand); margin:0 0 14px; }
+  .note p { margin:0; font-size:1.125rem; max-width:34ch; }
+  .note .meta { margin-top:22px; font-size:.95rem; color:rgba(59,38,22,.7); }
+  .note .from { font-size:.95rem; color:rgba(59,38,22,.7); margin:0 0 6px; }
+
+  #tonight .note { transform:rotate(-1.5deg); margin-top:14px; min-height:min(46dvh, 380px); display:flex; flex-direction:column; justify-content:center; }
+  .row { display:flex; gap:12px; margin-top:26px; }
+  .btn { flex:1; min-height:56px; border:none; border-radius:14px; font-weight:700; font-size:1.05rem; cursor:pointer; }
+  .btn.go { background:var(--fir); color:var(--snow); }
+  .btn.alt { background:transparent; color:var(--snow); box-shadow:inset 0 0 0 2px rgba(238,241,247,.35); }
+
+  /* --- Swipa: en hög lappar --- */
+  .deck { position:relative; height:min(58dvh, 440px); margin-top:14px; }
+  .deck .note { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; }
+  .deck .card { touch-action:none; user-select:none; cursor:grab; z-index:1; }
+  .deck .card:active { cursor:grabbing; }
+  .deck .peek { transform:rotate(3deg) translateY(8px); background-color:var(--paper-dark); }
+  .deck .peek > * { visibility:hidden; }
+  .stamp {
+    position:absolute; top:22px; font:2rem/1 var(--hand); padding:4px 14px 2px;
+    border:3px solid currentColor; border-radius:6px; opacity:0; pointer-events:none;
+  }
+  .stamp.yes { left:20px; color:var(--fir); transform:rotate(-10deg); }
+  .stamp.no { right:20px; color:var(--red); transform:rotate(9deg); }
+  .empty { text-align:center; margin:auto; padding-top:30%; font-size:1.1rem; opacity:.85; }
+  .empty b { display:block; font:2rem/1.1 var(--hand); margin-bottom:6px; opacity:1; }
+  .actions { display:flex; justify-content:center; gap:40px; margin-top:26px; }
+  .round { width:72px; height:72px; border-radius:50%; border:none; cursor:pointer; font-size:1.9rem; line-height:1; }
+  .round.no { background:transparent; color:var(--snow); box-shadow:inset 0 0 0 2px rgba(238,241,247,.35); }
+  .round.yes { background:var(--red); color:var(--snow); }
+  .hint { text-align:center; opacity:.55; font-size:.9rem; margin:14px 0 0; }
+
+  /* --- Plan --- */
+  #saved h2 { font:1.9rem/1.1 var(--hand); margin:22px 0 10px; }
+  #saved h2:first-child { margin-top:10px; }
+  .plan { list-style:none; padding:0; margin:0; }
+  .plan li { display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid rgba(238,241,247,.12); }
+  .plan .day { width:72px; flex:none; opacity:.6; font-size:.9rem; }
+  .plan .t { flex:1; }
+  .plan li:first-child .day { opacity:1; color:var(--paper); font-weight:700; }
+  .plan button { border:none; background:none; color:var(--snow); opacity:.5; font-size:1.2rem; width:40px; height:40px; cursor:pointer; }
+  .toggle { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-radius:14px; background:rgba(238,241,247,.06); cursor:pointer; }
+  .toggle input { appearance:none; width:52px; height:30px; border-radius:15px; background:rgba(238,241,247,.25); position:relative; cursor:pointer; flex:none; transition:background .2s; }
+  .toggle input::after { content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:var(--snow); transition:transform .2s; }
+  .toggle input:checked { background:var(--fir); }
+  .toggle input:checked::after { transform:translateX(22px); }
+  .remind { display:flex; gap:12px; align-items:stretch; }
+  .remind input[type=time] { background:rgba(238,241,247,.06); border:none; border-radius:14px; padding:0 14px; color-scheme:dark; font-size:1.1rem; }
+  .small { opacity:.6; font-size:.9rem; margin:10px 0 0; }
+  .link { background:none; border:none; color:var(--snow); opacity:.6; text-decoration:underline; padding:0; margin-top:18px; cursor:pointer; }
+
+  /* --- Bottenmeny för tummen --- */
+  nav {
+    position:fixed; left:0; right:0; bottom:0; z-index:5; display:flex; justify-content:center; gap:4px;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom)); background:rgba(15,22,48,.92);
+    backdrop-filter:blur(10px); border-top:1px solid rgba(238,241,247,.08);
+  }
+  nav button { flex:1; max-width:140px; min-height:52px; border:none; background:none; border-radius:12px; font-size:.95rem; opacity:.6; cursor:pointer; }
+  nav button[aria-pressed="true"] { opacity:1; background:rgba(238,241,247,.08); font-weight:700; }
+
+  /* --- Text för sökmotorer och nyfikna --- */
+  .about { max-width:440px; margin:56px auto 0; padding:0 20px 32px; color:rgba(238,241,247,.78); }
+  .about h2 { font:1.7rem/1.1 var(--hand); color:var(--snow); margin:30px 0 8px; }
+  .about p { margin:0; max-width:62ch; }
+  .about ul { padding-left:18px; } .about li { margin:6px 0; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
   [hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <header>
-  <h1>🎅 Nissebus</h1>
-  <nav>
-    <button data-view="tonight" aria-pressed="true">Ikväll</button>
-    <button data-view="swipe" aria-pressed="false">Swipa</button>
-    <button data-view="saved" aria-pressed="false">Plan (<span id="count">0</span>)</button>
-  </nav>
+  <h1>Nissebus</h1>
+  <span id="today"></span>
 </header>
 
 <main>
   <section id="tonight">
-    <div class="panel">
-      <small id="tonightSrc"></small>
-      <h2 id="tonightT" style="font-size:1.6rem;margin:8px 0 12px"></h2>
-      <p id="tonightD" style="font-size:1.1rem;line-height:1.5;margin:0"></p>
+    <div class="note">
+      <p class="from" id="tonightSrc"></p>
+      <h2 id="tonightT"></h2>
+      <p id="tonightD"></p>
       <div class="meta" id="tonightM"></div>
-      <button class="big" id="done">✓ Gjort!</button>
-      <button class="big" id="reroll" style="background:var(--red)">🎲 Ge mig ett annat</button>
+    </div>
+    <div class="row">
+      <button class="btn alt" id="reroll">Visa ett annat</button>
+      <button class="btn go" id="done">Gjort!</button>
     </div>
   </section>
 
   <section id="swipe" hidden>
     <div class="deck" id="deck"></div>
     <div class="actions">
-      <button id="no" aria-label="Nej tack">✕</button>
-      <button id="yes" aria-label="Den kör vi">♥</button>
+      <button class="round no" id="no" aria-label="Hoppa över">✕</button>
+      <button class="round yes" id="yes" aria-label="Lägg i planen">♥</button>
     </div>
+    <p class="hint">Dra åt höger för att lägga buset i planen</p>
   </section>
 
   <section id="saved" hidden>
-    <div class="panel">
-      <h2>Inställningar</h2>
-      <label><input type="checkbox" id="hasDoll"> Vi har en nissedocka</label>
+    <h2>Planen</h2>
+    <ol class="plan" id="list"></ol>
+    <p class="small" id="noneSaved">Planen är tom. Swipa åt höger på bus du gillar, så får varje kväll sitt eget.</p>
 
-      <h2>Påminnelse varje kväll</h2>
-      <label>Klockan <input type="time" id="time" value="19:00"></label>
-      <button class="big" id="ics">📅 Lägg in i kalendern</button>
-      <small>Ett bus per kväll fram till julafton, med larm. Planen först, sen slumpade. Funkar även när appen är stängd.</small>
+    <h2>Nissedocka</h2>
+    <label class="toggle">Vi har en nissedocka <input type="checkbox" id="hasDoll"></label>
+    <p class="small">Utan docka visas bara bus där nissen syns genom sina spår.</p>
 
-      <h2>Planen</h2>
-      <ol id="list" style="list-style:none;padding:0"></ol>
-      <p id="noneSaved">Tom än – swipa höger på det du gillar så hamnar det här, en kväll per bus.</p>
-      <button class="link" id="reset">Börja om (visa alla bus igen)</button>
+    <h2>Påminnelse</h2>
+    <div class="remind">
+      <input type="time" id="time" value="19:00" aria-label="Tid för påminnelse">
+      <button class="btn go" id="ics">Lägg in i kalendern</button>
     </div>
+    <p class="small">Ett bus per kväll fram till julafton, med larm. Planen först, sedan slumpade bus. Fungerar även när appen är stängd.</p>
+    <button class="link" id="reset">Visa alla bus i swipen igen</button>
   </section>
 </main>
+
+<nav aria-label="Vyer">
+  <button data-view="tonight" aria-pressed="true">Ikväll</button>
+  <button data-view="swipe" aria-pressed="false">Swipa</button>
+  <button data-view="saved" aria-pressed="false">Plan (<span id="count">0</span>)</button>
+</nav>
 
 <article class="about">
   <h2>Nissebus för trötta föräldrar</h2>
   <p>Klockan är 22, barnen sover och nissen har inte hittat på något. Här får du kvällens nissebus på några sekunder: tryck <b>Ikväll</b> för ett färdigt förslag, eller <b>swipa</b> fram de bus ni gillar så blir det en plan för hela december. Alla idéer tar under fem minuter och görs med saker ni redan har hemma.</p>
   <h2>Nissebus utan docka</h2>
-  <p>Har ni ingen nissedocka? Bocka ur "Vi har en nissedocka" under <b>Plan</b>, så visas bara bus där nissen syns genom sina spår: fotspår i mjöl, ett pyttelitet brev, uppochnedvända stolar eller grön mjölk.</p>
+  <p>Har ni ingen nissedocka? Slå av "Vi har en nissedocka" under <b>Plan</b>, så visas bara bus där nissen syns genom sina spår: fotspår i mjöl, ett pyttelitet brev, uppochnedvända stolar eller grön mjölk.</p>
   <h2>Påminnelse varje kväll</h2>
   <p>Lägg in planen i mobilens kalender med ett klick. Du får ett larm klockan 19 (eller när du vill) med kvällens bus, varje dag fram till julafton.</p>
   <h2>Alla busidéer</h2>
@@ -182,16 +256,16 @@ function rebuildQueue() {
 function renderCard() {
   const deck = document.getElementById("deck");
   const b = queue[0];
-  deck.innerHTML = b ? `
-    <div class="card" id="card">
-      <span class="stamp yes">KÖR!</span><span class="stamp no">NÄ</span>
+  deck.innerHTML = b ? `${queue[1] ? '<div class="note peek" aria-hidden="true"><h2>.</h2></div>' : ""}
+    <div class="note card" id="card">
+      <span class="stamp yes">Kör!</span><span class="stamp no">Nä</span>
       <h2></h2><p></p><div class="meta"></div>
-    </div>` : `<p class="empty">Slut på bus! 🎉<br>Kolla dina sparade eller börja om.</p>`;
+    </div>` : `<p class="empty"><b>Alla lappar genomgångna</b>Planen hittar du under Plan.</p>`;
   if (!b) return;
-  const card = deck.firstElementChild;
+  const card = deck.querySelector(".card");
   card.querySelector("h2").textContent = b.t;
   card.querySelector("p").textContent = b.d;
-  card.querySelector(".meta").textContent = `⏱ ca ${b.min} min${b.docka ? " · 🧸 kräver docka" : ""}`;
+  card.querySelector(".meta").textContent = `Tar ca ${b.min} min${b.docka ? ", kräver nissedocka" : ""}`;
   dragify(card);
 }
 
@@ -237,7 +311,8 @@ function renderSaved() {
   list.innerHTML = "";
   saved.forEach((t, i) => {
     const li = document.createElement("li");
-    li.textContent = `${dayLabel(i)}: ${t}`;
+    li.append(Object.assign(document.createElement("span"), { className: "day", textContent: dayLabel(i) }),
+              Object.assign(document.createElement("span"), { className: "t", textContent: t }));
     const rm = document.createElement("button");
     rm.textContent = "✕"; rm.ariaLabel = "Ta bort " + t;
     rm.onclick = () => { saved = saved.filter(s => s !== t); store.set("saved", saved); renderSaved(); renderTonight(); };
@@ -259,10 +334,10 @@ function renderTonight() {
   const planned = saved.map(t => BUS.find(b => b.t === t)).find(b => b && (hasDoll.checked || !b.docka));
   if (!planned && (!randomPick || !pool().includes(randomPick))) randomPick = shuffle(pool())[0];
   const b = planned || randomPick;
-  document.getElementById("tonightSrc").textContent = planned ? "Från din plan" : "Slumpat – swipa för att planera egna";
+  document.getElementById("tonightSrc").textContent = planned ? "Ikväll, från din plan" : "Ikväll, slumpat förslag";
   document.getElementById("tonightT").textContent = b.t;
   document.getElementById("tonightD").textContent = b.d;
-  document.getElementById("tonightM").textContent = `⏱ ca ${b.min} min${b.docka ? " · 🧸 kräver docka" : ""}`;
+  document.getElementById("tonightM").textContent = `Tar ca ${b.min} min${b.docka ? ", kräver nissedocka" : ""}`;
   return { b, planned: !!planned };
 }
 document.getElementById("done").onclick = () => {
@@ -340,6 +415,8 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => showView(
 document.getElementById("all").append(...BUS.map(b => Object.assign(document.createElement("li"), {
   textContent: `${b.t}${b.docka ? " (docka)" : ""} – ${b.d}`,
 })));
+
+document.getElementById("today").textContent = new Date().toLocaleDateString("sv-SE", { weekday: "long", day: "numeric", month: "long" });
 
 renderSaved();
 rebuildQueue();
