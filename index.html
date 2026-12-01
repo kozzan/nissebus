@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18213d">
-<title>Nissebus idéer – 108 enkla bus för hela december, med eller utan docka</title>
-<meta name="description" content="Swipa fram kvällens nissebus på några sekunder. 108 enkla busidéer som tar under 5 minuter, filter för om ni har nissedocka eller inte, och påminnelse kl 19 i kalendern varje kväll fram till julafton.">
+<title>Nissebus idéer – 128 enkla bus för hela december, med eller utan docka</title>
+<meta name="description" content="Swipa fram kvällens nissebus på några sekunder. 128 enkla busidéer som tar under 5 minuter, filter för om ni har nissedocka eller inte, och påminnelse kl 19 i kalendern varje kväll fram till julafton.">
 <meta property="og:title" content="Nissebus-hjälparen för trötta föräldrar">
-<meta property="og:description" content="Swipa fram kvällens nissebus. 108 enkla idéer, med eller utan nissedocka, med påminnelse varje kväll.">
+<meta property="og:description" content="Swipa fram kvällens nissebus. 128 enkla idéer, med eller utan nissedocka, med påminnelse varje kväll.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sv_SE">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M20 80 L52 10 Q60 4 66 14 L82 80 Z' fill='%23c4372d'/><rect x='12' y='76' width='78' height='16' rx='8' fill='%23eef1f7'/></svg>">
@@ -156,6 +156,10 @@
     <label class="toggle">Vi har en nissedocka <input type="checkbox" id="hasDoll"></label>
     <p class="small">Utan docka visas bara bus där nissen syns genom sina spår.</p>
 
+    <h2>Gosedjur</h2>
+    <label class="toggle">Mest gosedjursbus <input type="checkbox" id="lovesPlush"></label>
+    <p class="small">Bus där gosedjuren är med kommer först, i swipen och i Ikväll.</p>
+
     <h2>Påminnelse</h2>
     <div class="remind">
       <input type="time" id="time" value="19:00" aria-label="Tid för påminnelse">
@@ -299,6 +303,27 @@ const BUS = [
   { t: "Nissens brevlåda", d: "Ett litet kuvert adresserat till 'Tomten, Nordpolen' ligger framme, så barnen kan skriva och posta ett eget.", docka: false, min: 3 },
   { t: "Lapp i matlådan", d: "Lägg en liten lapp från nissen i matlådan eller fickan: 'Ha en fin dag! /Nissen'", docka: false, min: 1 },
   { t: "Nissedamm", d: "Strö lite glitter vid nissedörren och på fönsterbrädan, där nissen kom in.", docka: false, min: 1 },
+  // --- Gosedjursbus ---
+  { t: "Gosedjur i mammas och pappas säng", d: "Alla gosedjur ligger nerbäddade i föräldrarnas säng med huvudet på kudden.", docka: false, min: 2 },
+  { t: "Gosedjursbussen", d: "Ställ stolar på rad som en buss. Gosedjuren sitter på varsin plats och längst fram sitter chauffören.", docka: false, min: 3 },
+  { t: "Gosedjurens kurragömma", d: "Göm tio gosedjur runt om i huset och lämna en lapp: 'Hittar ni oss alla?'", docka: false, min: 3 },
+  { t: "Gosedjurens snöbollskrig", d: "Gosedjuren i två lag bakom soffkuddar, med hoprullade vita strumpor som snöbollar utspridda på golvet.", docka: false, min: 3 },
+  { t: "Gosedjursfrisören", d: "Gosedjuren har fått hårspännen och tofsar. En kam och en spegel ligger framme.", docka: false, min: 3 },
+  { t: "Gosedjuren bakar", d: "Gosedjuren sitter runt en bunke med lite mjöl. En av dem har mjöl på nosen.", docka: false, min: 3 },
+  { t: "Gosedjursdoktorn", d: "Gosedjuren har plåster och bandage. Ett av dem är doktor med doktorsväskan.", docka: false, min: 3 },
+  { t: "Gosedjursbadet", d: "Gosedjuren sitter i det torra badkaret med handdukar och badankor.", docka: false, min: 2 },
+  { t: "Gosedjurens fika", d: "Gosedjuren sitter vid ett dukat dockkaffebord med en pepparkaka på varje tallrik.", docka: false, min: 3 },
+  { t: "Gosedjurskören", d: "Gosedjuren står på rad med en uppslagen sångbok och sjunger julsånger.", docka: false, min: 2 },
+  { t: "Gosedjurens skidbacke", d: "Gosedjuren åker nerför trappan på grytlock och serveringsbrickor.", docka: false, min: 3 },
+  { t: "Gosedjurspyramiden", d: "Alla gosedjur staplade till ett torn, det minsta allra högst upp.", docka: false, min: 2 },
+  { t: "Gosedjurens gruppfoto", d: "Ta ett gruppfoto på gosedjuren i soffan. Barnen hittar det i mobilen.", docka: false, min: 2 },
+  { t: "Gosedjuren väntar på tomten", d: "Gosedjuren sitter i fönstret och tittar ut, med en lapp: 'Vi spanar efter tomten!'", docka: false, min: 1 },
+  { t: "Gosedjurens julkort", d: "Ett julkort ligger på frukostbordet, 'skrivet' av gosedjuren med en tass som namnteckning.", docka: false, min: 3 },
+  { t: "Gosedjurspaketen", d: "Slå in gosedjuren i kökshanddukar med en rosett och lägg dem under granen.", docka: false, min: 3 },
+  { t: "Gosedjurens dans", d: "Gosedjuren står i ring runt julgranen som om de dansar kring granen.", docka: false, min: 2 },
+  { t: "Gosedjurens pyjamasparty", d: "Gosedjuren ligger i en rad med varsin liten filt och en ficklampa i mitten.", docka: false, min: 3 },
+  { t: "Gosedjurens matsäck", d: "Gosedjuren har packat en liten ryggsäck med klementiner och sitter vid dörren redo för utflykt.", docka: false, min: 2 },
+  { t: "Gosedjurens skola", d: "Gosedjuren sitter i rader framför en tavla där det står 'Idag: nissekunskap'.", docka: false, min: 3 },
 ];
 
 const store = {
@@ -309,14 +334,22 @@ let saved = store.get("saved", []);   // titlar
 let seen = store.get("seen", []);     // titlar (swipade åt något håll)
 const hasDoll = document.getElementById("hasDoll");
 hasDoll.checked = store.get("hasDoll", true);
+const lovesPlush = document.getElementById("lovesPlush");
+lovesPlush.checked = store.get("lovesPlush", false);
 document.getElementById("time").value = store.get("time", "19:00");
 
 const pool = () => BUS.filter(b => hasDoll.checked || !b.docka);
 const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const isPlush = b => /gosedjur/i.test(b.t + b.d);
+// Slumpad ordning; med "Mest gosedjursbus" på kommer gosedjursbusen först.
+const mix = a => {
+  const s = shuffle(a);
+  return lovesPlush.checked ? [...s.filter(isPlush), ...s.filter(b => !isPlush(b))] : s;
+};
 let queue = [];
 
 function rebuildQueue() {
-  queue = shuffle(pool().filter(b => !seen.includes(b.t)));
+  queue = mix(pool().filter(b => !seen.includes(b.t)));
   renderCard();
 }
 
@@ -399,7 +432,7 @@ const dayLabel = i => {
 let randomPick = null;
 function renderTonight() {
   const planned = saved.map(t => BUS.find(b => b.t === t)).find(b => b && (hasDoll.checked || !b.docka));
-  if (!planned && (!randomPick || !pool().includes(randomPick))) randomPick = shuffle(pool())[0];
+  if (!planned && (!randomPick || !pool().includes(randomPick))) randomPick = mix(pool())[0];
   const b = planned || randomPick;
   document.getElementById("tonightSrc").textContent = planned ? "Ikväll, från din plan" : "Ikväll, slumpat förslag";
   document.getElementById("tonightT").textContent = b.t;
@@ -418,7 +451,7 @@ document.getElementById("done").onclick = () => {
 document.getElementById("reroll").onclick = () => {
   const { b, planned } = renderTonight();
   if (planned) saved = [...saved.filter(t => t !== b.t), b.t]; // flytta sist i planen
-  else randomPick = shuffle(pool().filter(x => x !== b))[0];
+  else randomPick = mix(pool().filter(x => x !== b))[0];
   store.set("saved", saved); renderSaved(); renderTonight();
 };
 
@@ -463,6 +496,7 @@ document.getElementById("ics").onclick = () => {
 };
 
 hasDoll.onchange = () => { store.set("hasDoll", hasDoll.checked); rebuildQueue(); renderTonight(); };
+lovesPlush.onchange = () => { store.set("lovesPlush", lovesPlush.checked); randomPick = null; rebuildQueue(); renderTonight(); };
 document.getElementById("reset").onclick = () => { seen = []; store.set("seen", seen); rebuildQueue(); showView("swipe"); };
 document.getElementById("yes").onclick = () => fling(true);
 document.getElementById("no").onclick = () => fling(false);
