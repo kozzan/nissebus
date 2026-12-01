@@ -156,10 +156,6 @@
     <label class="toggle">Vi har en nissedocka <input type="checkbox" id="hasDoll"></label>
     <p class="small">Utan docka visas bara bus där nissen syns genom sina spår.</p>
 
-    <h2>Gosedjur</h2>
-    <label class="toggle">Mest gosedjursbus <input type="checkbox" id="lovesPlush"></label>
-    <p class="small">Bus där gosedjuren är med kommer först, i swipen och i Ikväll.</p>
-
     <h2>Påminnelse</h2>
     <div class="remind">
       <input type="time" id="time" value="19:00" aria-label="Tid för påminnelse">
@@ -334,22 +330,14 @@ let saved = store.get("saved", []);   // titlar
 let seen = store.get("seen", []);     // titlar (swipade åt något håll)
 const hasDoll = document.getElementById("hasDoll");
 hasDoll.checked = store.get("hasDoll", true);
-const lovesPlush = document.getElementById("lovesPlush");
-lovesPlush.checked = store.get("lovesPlush", false);
 document.getElementById("time").value = store.get("time", "19:00");
 
 const pool = () => BUS.filter(b => hasDoll.checked || !b.docka);
 const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
-const isPlush = b => /gosedjur/i.test(b.t + b.d);
-// Slumpad ordning; med "Mest gosedjursbus" på kommer gosedjursbusen först.
-const mix = a => {
-  const s = shuffle(a);
-  return lovesPlush.checked ? [...s.filter(isPlush), ...s.filter(b => !isPlush(b))] : s;
-};
 let queue = [];
 
 function rebuildQueue() {
-  queue = mix(pool().filter(b => !seen.includes(b.t)));
+  queue = shuffle(pool().filter(b => !seen.includes(b.t)));
   renderCard();
 }
 
@@ -432,7 +420,7 @@ const dayLabel = i => {
 let randomPick = null;
 function renderTonight() {
   const planned = saved.map(t => BUS.find(b => b.t === t)).find(b => b && (hasDoll.checked || !b.docka));
-  if (!planned && (!randomPick || !pool().includes(randomPick))) randomPick = mix(pool())[0];
+  if (!planned && (!randomPick || !pool().includes(randomPick))) randomPick = shuffle(pool())[0];
   const b = planned || randomPick;
   document.getElementById("tonightSrc").textContent = planned ? "Ikväll, från din plan" : "Ikväll, slumpat förslag";
   document.getElementById("tonightT").textContent = b.t;
@@ -451,7 +439,7 @@ document.getElementById("done").onclick = () => {
 document.getElementById("reroll").onclick = () => {
   const { b, planned } = renderTonight();
   if (planned) saved = [...saved.filter(t => t !== b.t), b.t]; // flytta sist i planen
-  else randomPick = mix(pool().filter(x => x !== b))[0];
+  else randomPick = shuffle(pool().filter(x => x !== b))[0];
   store.set("saved", saved); renderSaved(); renderTonight();
 };
 
@@ -496,7 +484,6 @@ document.getElementById("ics").onclick = () => {
 };
 
 hasDoll.onchange = () => { store.set("hasDoll", hasDoll.checked); rebuildQueue(); renderTonight(); };
-lovesPlush.onchange = () => { store.set("lovesPlush", lovesPlush.checked); randomPick = null; rebuildQueue(); renderTonight(); };
 document.getElementById("reset").onclick = () => { seen = []; store.set("seen", seen); rebuildQueue(); showView("swipe"); };
 document.getElementById("yes").onclick = () => fling(true);
 document.getElementById("no").onclick = () => fling(false);
