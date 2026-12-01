@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18213d">
-<title>Nissebus idéer – 93 enkla bus för hela december, med eller utan docka</title>
-<meta name="description" content="Swipa fram kvällens nissebus på några sekunder. 93 enkla busidéer som tar under 5 minuter, filter för om ni har nissedocka eller inte, och påminnelse kl 19 i kalendern varje kväll fram till julafton.">
+<title>Nissebus idéer – 108 enkla bus för hela december, med eller utan docka</title>
+<meta name="description" content="Swipa fram kvällens nissebus på några sekunder. 108 enkla busidéer som tar under 5 minuter, filter för om ni har nissedocka eller inte, och påminnelse kl 19 i kalendern varje kväll fram till julafton.">
 <meta property="og:title" content="Nissebus-hjälparen för trötta föräldrar">
-<meta property="og:description" content="Swipa fram kvällens nissebus. 93 enkla idéer, med eller utan nissedocka, med påminnelse varje kväll.">
+<meta property="og:description" content="Swipa fram kvällens nissebus. 108 enkla idéer, med eller utan nissedocka, med påminnelse varje kväll.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sv_SE">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M20 80 L52 10 Q60 4 66 14 L82 80 Z' fill='%23c4372d'/><rect x='12' y='76' width='78' height='16' rx='8' fill='%23eef1f7'/></svg>">
@@ -279,10 +279,26 @@ const BUS = [
   { t: "Stjärnmackan", d: "Tryck ut stjärnor ur frukostbrödet med en pepparkaksform.", docka: false, min: 2 },
   { t: "Gosedjur i lampan", d: "Häng några gosedjur i taklamporna runt om i huset.", docka: false, min: 2 },
   { t: "Nissebajs", d: "Lägg några popcorn eller russin på en liten tallrik vid toaletten. Nissen har varit på besök.", docka: false, min: 1 },
+  { t: "Tomterumpan", d: "Stapla tre toarullar på varandra och rita en tomte bakifrån med tusch: röd luva överst, rock i mitten och en bar rumpa längst ner. Ställ den på toalettlocket.", docka: false, min: 5 },
   { t: "Toarullskonst", d: "Rita små gubbar och hjärtan på de första arken på toarullen.", docka: false, min: 2 },
   { t: "Kuljakten", d: "Göm fem julgranskulor i huset och lämna en lapp: 'Hittar ni alla fem?'", docka: false, min: 3 },
   { t: "Bilbanan", d: "Tejpa en väg med maskeringstejp på golvet och ställ leksaksbilar vid start.", docka: false, min: 5 },
   { t: "Godisrazzian", d: "Lägg tomma godispapper på bänken. Nissen har länsat godisskåpet.", docka: false, min: 1 },
+  // --- Inspirerade av volksstimme.de och desired.de (omskrivna) ---
+  { t: "Nissen förstorade", d: "Lägg en pytteliten pepparkaka vid nissedörren på kvällen. Nästa kväll byts den mot en jättestor.", docka: false, min: 1 },
+  { t: "Kakao i kylen", d: "En äggkopp med kall kakao och några minimarshmallows står i kylen. Nissens kvällsfika.", docka: false, min: 2 },
+  { t: "Skorna i badkaret", d: "Alla skor från hallen står på rad i badkaret.", docka: false, min: 2 },
+  { t: "Frukostförväxlingen", d: "Byt plats på saker i frukostskåpet: honung där sylten står, flingor i sockerskålen.", docka: false, min: 3 },
+  { t: "Nötter i tofflorna", d: "Lägg en hasselnöt eller mandel längst in i varje toffel.", docka: false, min: 1 },
+  { t: "Gosedjursbion", d: "Gosedjuren sitter framför surfplattan med en julfilm på paus och en skål puffat ris som popcorn.", docka: false, min: 3 },
+  { t: "Gosedjurens spelkväll", d: "Gosedjuren sitter runt ett brädspel mitt i matchen. Tärningarna visar sexor.", docka: false, min: 3 },
+  { t: "Godisfisket", d: "En tandpetare med ett snöre ligger i en skål godis. Nissen har fiskat i natt.", docka: false, min: 2 },
+  { t: "Minitvättlinan", d: "Spänn ett snöre lågt mellan två stolsben och häng dockkläder eller små strumpor på tork.", docka: false, min: 3 },
+  { t: "Julmusik till frukost", d: "Ställ in högtalaren eller mobilen på att spela julmusik när familjen sätter sig vid frukosten.", docka: false, min: 2 },
+  { t: "Konfetti som blev godis", d: "Strö konfetti på bordet en kväll. Nästa kväll har nissen bytt den mot chokladlinser.", docka: false, min: 1 },
+  { t: "Nissens brevlåda", d: "Ett litet kuvert adresserat till 'Tomten, Nordpolen' ligger framme, så barnen kan skriva och posta ett eget.", docka: false, min: 3 },
+  { t: "Lapp i matlådan", d: "Lägg en liten lapp från nissen i matlådan eller fickan: 'Ha en fin dag! /Nissen'", docka: false, min: 1 },
+  { t: "Nissedamm", d: "Strö lite glitter vid nissedörren och på fönsterbrädan, där nissen kom in.", docka: false, min: 1 },
 ];
 
 const store = {
